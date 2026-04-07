@@ -1,0 +1,97 @@
+[gd_scene format=3 uid="uid://cbyp1xwa5d3e1"]
+
+[ext_resource type="Texture2D" uid="uid://b2jrkys2dk48k" path="res://graphics/Backgrounds/darkPurple.png" id="1_6phgx"]
+[ext_resource type="Script" uid="uid://dyys16d60e4g2" path="res://Scenes/level.gd" id="1_81xng"]
+[ext_resource type="PackedScene" uid="uid://wps0hpecyxnr" path="res://Scenes/player.tscn" id="2_81xng"]
+[ext_resource type="Texture2D" uid="uid://t5j1riqyxqxx" path="res://graphics/PNG/Effects/star1.png" id="4_0f350"]
+[ext_resource type="Texture2D" uid="uid://cbr3bjxrjr8hm" path="res://graphics/PNG/Effects/star2.png" id="5_8c0lf"]
+[ext_resource type="Texture2D" uid="uid://c3oxoeu0yqt6y" path="res://graphics/PNG/Effects/star3.png" id="6_754fn"]
+[ext_resource type="PackedScene" uid="uid://dn1vdyt00eyk8" path="res://Scenes/ui.tscn" id="7_8c0lf"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bvt00"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_0f350")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_8c0lf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_754fn")
+}],
+"loop": true,
+"name": &"default",
+"speed": 3.0
+}]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_6phgx"]
+normal = Vector2(1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_81xng"]
+normal = Vector2(-1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_wqkje"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_0f350"]
+normal = Vector2(0, 1)
+
+[node name="Level" type="Node2D" unique_id=1531090162]
+script = ExtResource("1_81xng")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=587764211]
+position = Vector2(645, 364.5)
+scale = Vector2(5.2265625, 3.0585938)
+texture = ExtResource("1_6phgx")
+metadata/_edit_lock_ = true
+
+[node name="Stars" type="Node2D" parent="." unique_id=273735680]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Stars" unique_id=1511333965]
+sprite_frames = SubResource("SpriteFrames_bvt00")
+frame_progress = 0.17005116
+
+[node name="Border" type="Node2D" parent="." unique_id=1315894766]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Border" unique_id=263737866]
+collision_layer = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Border/StaticBody2D" unique_id=1157092328]
+position = Vector2(-5, 300)
+shape = SubResource("WorldBoundaryShape2D_6phgx")
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="Border" unique_id=734848996]
+collision_layer = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Border/StaticBody2D3" unique_id=799464317]
+position = Vector2(1280, 286)
+shape = SubResource("WorldBoundaryShape2D_81xng")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="Border" unique_id=346039760]
+collision_layer = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Border/StaticBody2D2" unique_id=1103333677]
+position = Vector2(656, 720)
+shape = SubResource("WorldBoundaryShape2D_wqkje")
+
+[node name="StaticBody2D4" type="StaticBody2D" parent="Border" unique_id=1045523666]
+collision_layer = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Border/StaticBody2D4" unique_id=797454313]
+position = Vector2(574, 3)
+shape = SubResource("WorldBoundaryShape2D_0f350")
+
+[node name="Player" parent="." unique_id=542686928 instance=ExtResource("2_81xng")]
+
+[node name="Meteors" type="Node2D" parent="." unique_id=218629784]
+
+[node name="MeteorTimer" type="Timer" parent="." unique_id=1709037186]
+wait_time = 2.0
+autostart = true
+
+[node name="Lasers" type="Node2D" parent="." unique_id=711173488]
+
+[node name="UI" parent="." unique_id=1749106763 instance=ExtResource("7_8c0lf")]
+
+[connection signal="laser" from="Player" to="." method="_on_player_laser"]
+[connection signal="timeout" from="MeteorTimer" to="." method="_on_meteor_timer_timeout"]

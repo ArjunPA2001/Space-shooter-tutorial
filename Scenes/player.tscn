@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://wps0hpecyxnr"]
+
+[ext_resource type="Script" uid="uid://okioub41sr24" path="res://Scenes/player.gd" id="1_cvnsp"]
+[ext_resource type="Texture2D" uid="uid://ros2kor5h58g" path="res://graphics/PNG/playerShip1_red.png" id="1_v0iea"]
+[ext_resource type="AudioStream" uid="uid://b3auwebumrm80" path="res://graphics/Bonus/sfx_laser1.ogg" id="3_6t5aa"]
+
+[node name="Player" type="CharacterBody2D" unique_id=542686928]
+collision_mask = 6
+script = ExtResource("1_cvnsp")
+
+[node name="PlayerImage" type="Sprite2D" parent="." unique_id=153982352]
+texture = ExtResource("1_v0iea")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1162411359]
+polygon = PackedVector2Array(-8, -38, 8, -38, 12, -12, 36, 3, 46, -1, 44, 21, 13, 27, 7, 36, -6, 37, -14, 26, -44, 19, -45, -4, -35, 4, -13, -13)
+
+[node name="LaserStartPosition" type="Marker2D" parent="." unique_id=1886251460]
+position = Vector2(0, -44)
+
+[node name="LaserCooldown" type="Timer" parent="." unique_id=2056458441]
+wait_time = 0.5
+one_shot = true
+
+[node name="LaserSound" type="AudioStreamPlayer2D" parent="." unique_id=84754609]
+stream = ExtResource("3_6t5aa")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1997995861]
+
+[connection signal="timeout" from="LaserCooldown" to="." method="_on_laser_cooldown_timeout"]

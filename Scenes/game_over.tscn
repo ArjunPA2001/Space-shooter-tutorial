@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://bx13i38eaf4bv"]
+
+[ext_resource type="FontFile" uid="uid://mtydh8w5o06s" path="res://graphics/Bonus/kenvector_future_thin.ttf" id="1_8fo1c"]
+[ext_resource type="Script" uid="uid://u404xavtoiqi" path="res://Scenes/game_over.gd" id="1_ek8ke"]
+[ext_resource type="FontFile" uid="uid://d4lvxrfn1w8r2" path="res://graphics/Bonus/kenvector_future.ttf" id="1_ojehl"]
+
+[node name="GameOver" type="Control" unique_id=1307085632]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ek8ke")
+
+[node name="BG" type="ColorRect" parent="." unique_id=1655250577]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.22745098, 0.18039216, 0.24705882, 1)
+metadata/_edit_lock_ = true
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1420858632]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -215.0
+offset_top = -34.0
+offset_right = 215.0
+offset_bottom = 34.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=654663589]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer" unique_id=488113970]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_8fo1c")
+theme_override_font_sizes/font_size = 60
+text = "Game Over"
+
+[node name="Label2" type="Label" parent="CenterContainer/VBoxContainer" unique_id=48461773]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("1_8fo1c")
+theme_override_font_sizes/font_size = 24
+text = "Score 0"
+
+[node name="MarginContainer2" type="MarginContainer" parent="." unique_id=686551711]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -171.0
+offset_top = -42.0
+offset_right = 171.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Label" type="Label" parent="MarginContainer2" unique_id=553457007]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_ojehl")
+theme_override_font_sizes/font_size = 24
+text = "PRESS SHOOT TO START AGAIN"
